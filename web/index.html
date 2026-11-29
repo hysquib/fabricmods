@@ -343,10 +343,11 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .stat-add { background: var(--primary-soft); color: var(--primary); }
-    .stat-upd { background: var(--warn-bg); color: var(--warn-text); }
-    .stat-del { background: var(--err-bg); color: var(--err-text); }
-    .stat-ok  { background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
+    .stat-add  { background: var(--primary-soft); color: var(--primary); }
+    .stat-upd  { background: var(--warn-bg); color: var(--warn-text); }
+    .stat-del  { background: var(--err-bg); color: var(--err-text); }
+    .stat-keep { background: var(--info-bg); color: var(--info-text); }
+    .stat-ok   { background: var(--surface); border: 1px solid var(--border); color: var(--text-muted); }
 
     .sync-body {
       padding: 18px 22px;
@@ -363,35 +364,51 @@
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      font-size: 13.5px;
+      font-size: 13px;
     }
 
-    .sync-checkbox {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      cursor: pointer;
-      font-weight: 600;
+    .sync-option-text {
+      color: var(--text-muted);
+    }
+
+    .sync-option-text strong {
       color: var(--text);
     }
 
-    .sync-checkbox input {
-      width: 16px;
-      height: 16px;
-      accent-color: var(--primary);
-      cursor: pointer;
+    .sync-quick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
-    .sync-option-hint {
-      font-size: 12.5px;
-      color: var(--text-subtle);
+    .btn-mini {
+      padding: 4px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .btn-mini:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .btn-mini:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     .diff-list {
       list-style: none;
       margin: 0 0 16px;
       padding: 0;
-      max-height: 250px;
+      max-height: 290px;
       overflow-y: auto;
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -399,16 +416,23 @@
 
     .diff-item {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 14px;
+      padding: 10px 14px;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
+      transition: background-color 0.12s, opacity 0.15s;
     }
 
     .diff-item:last-child {
       border-bottom: none;
+    }
+
+    .diff-item.is-kept {
+      background: var(--surface-soft);
+      opacity: 0.85;
     }
 
     .diff-left {
@@ -416,6 +440,23 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex: 1 1 260px;
+    }
+
+    .diff-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .diff-check-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--err-text);
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .diff-tag {
@@ -426,9 +467,10 @@
       flex-shrink: 0;
     }
 
-    .diff-tag.add { background: var(--primary-soft); color: var(--primary); }
-    .diff-tag.upd { background: var(--warn-bg); color: var(--warn-text); }
-    .diff-tag.del { background: var(--err-bg); color: var(--err-text); }
+    .diff-tag.add  { background: var(--primary-soft); color: var(--primary); }
+    .diff-tag.upd  { background: var(--warn-bg); color: var(--warn-text); }
+    .diff-tag.del  { background: var(--err-bg); color: var(--err-text); }
+    .diff-tag.keep { background: var(--info-bg); color: var(--info-text); }
 
     .diff-file {
       font-family: var(--mono);
@@ -437,10 +479,26 @@
       overflow-wrap: anywhere;
     }
 
+    .diff-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .diff-hint-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--info-bg);
+      color: var(--info-text);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
     .diff-note {
       font-size: 12px;
       color: var(--text-subtle);
-      flex-shrink: 0;
+      font-family: var(--mono);
     }
 
     .sync-uptodate {
@@ -1060,7 +1118,7 @@
             <span id="status-text">正在读取模组清单…</span>
           </div>
           <h1>Fabric 模组同步站</h1>
-          <p class="hero-desc">无需下载任何 <code>.exe</code> 客户端，直接在浏览器内授权并对比本地 PCL 实例的 <code>mods</code> 文件夹，一键完成增量同步。</p>
+          <p class="hero-desc">无需下载任何 <code>.exe</code> 客户端，直接在浏览器内授权并对比本地 PCL 实例的 <code>mods</code> 文件夹，可自选保留光影与客户端模组并一键同步。</p>
           <div class="hero-actions">
             <button id="pick-dir-btn" class="btn-primary" type="button">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1085,7 +1143,7 @@
       </div>
     </header>
 
-    <!-- Browser Fallback Banner (shown automatically if showDirectoryPicker is unavailable) -->
+    <!-- Browser Fallback Banner -->
     <div id="compat-banner" class="compat-banner" hidden>
       <div class="compat-text">
         <strong>当前浏览器不支持直连本地文件夹</strong>
@@ -1104,17 +1162,21 @@
         <div class="sync-stats">
           <span id="stat-add" class="stat-pill stat-add">新增 0</span>
           <span id="stat-upd" class="stat-pill stat-upd">更新 0</span>
-          <span id="stat-del" class="stat-pill stat-del">移除 0</span>
+          <span id="stat-del" class="stat-pill stat-del">待删除 0</span>
+          <span id="stat-keep" class="stat-pill stat-keep" hidden>保留 0</span>
           <span id="stat-ok" class="stat-pill stat-ok">已最新 0</span>
         </div>
       </div>
       <div class="sync-body">
-        <div class="sync-option-row">
-          <label class="sync-checkbox">
-            <input id="remove-extra-chk" type="checkbox" checked>
-            <span>同步时清理本地多余的旧模组 (.jar)</span>
-          </label>
-          <span class="sync-option-hint">如本地自装了光影/小地图等客户端模组可取消勾选</span>
+        <div id="extra-mods-bar" class="sync-option-row" hidden>
+          <span class="sync-option-text">
+            <strong>发现本地额外模组：</strong>取消勾选即可保留（已自动为你保留常见光影/客户端模组，并记住你的选择）。
+          </span>
+          <div class="sync-quick-btns">
+            <button id="keep-client-btn" class="btn-mini" type="button">仅留光影/辅助</button>
+            <button id="select-all-del-btn" class="btn-mini" type="button">全选删除</button>
+            <button id="keep-all-btn" class="btn-mini" type="button">全部保留</button>
+          </div>
         </div>
 
         <ul id="sync-diff-list" class="diff-list"></ul>
@@ -1164,9 +1226,9 @@
         <article class="step-card">
           <div class="step-top">
             <span class="step-num">3</span>
-            <h3 class="step-title">核对差异一键更新</h3>
+            <h3 class="step-title">勾选保留并同步</h3>
           </div>
-          <p class="step-desc">网页会自动对比本地文件与服务器清单，展示新增、更新和待移除项，确认后立即自动同步。</p>
+          <p class="step-desc">网页会自动识别光影等常见客户端模组并默认保留；你也可自由勾选要删或要留的文件，确认后自动完成同步。</p>
         </article>
       </div>
 
@@ -1253,6 +1315,9 @@
     (function () {
 
 
+      const KEEP_STORAGE_KEY = 'fabricmods_keep_mods_v1';
+      const CLIENT_MOD_REGEX = /^(iris|sodium|indium|lithium|optifine|oculus|xaerominimap|xaeros_minimap|xaeroworldmap|xaeros_worldmap|journeymap|roughlyenoughitems|rei|jei|emi|modmenu|appleskin|lambdynamiclights|continuity|entityculling|ferritecore|immediatelyfast|reeses_sodium_options|sodium-extra|blur|zoomify|ok-zoomer|replaymod|litematica|malilib|tweakeroo|minihud|presencefootsteps|sound-physics|chat_heads|shulkerboxtooltip|jade|wthit|mouse-tweaks|mousetweaks|inventory-profiles|distanthorizons)/i;
+
       const els = {
         statusBadge: document.getElementById('status-badge'),
         statusText: document.getElementById('status-text'),
@@ -1267,8 +1332,12 @@
         statAdd: document.getElementById('stat-add'),
         statUpd: document.getElementById('stat-upd'),
         statDel: document.getElementById('stat-del'),
+        statKeep: document.getElementById('stat-keep'),
         statOk: document.getElementById('stat-ok'),
-        removeExtraChk: document.getElementById('remove-extra-chk'),
+        extraModsBar: document.getElementById('extra-mods-bar'),
+        keepClientBtn: document.getElementById('keep-client-btn'),
+        selectAllDelBtn: document.getElementById('select-all-del-btn'),
+        keepAllBtn: document.getElementById('keep-all-btn'),
         syncDiffList: document.getElementById('sync-diff-list'),
         syncUptodate: document.getElementById('sync-uptodate'),
         syncProgressWrap: document.getElementById('sync-progress-wrap'),
@@ -1301,7 +1370,31 @@
       let toastTimer = null;
       let selectedDirHandle = null;
       let currentDiff = { add: [], update: [], remove: [], unchangedCount: 0 };
+      let deleteSelectedSet = new Set();
       let isSyncing = false;
+
+      function loadSavedKeepSet() {
+        try {
+          const raw = localStorage.getItem(KEEP_STORAGE_KEY);
+          if (!raw) return new Set();
+          const arr = JSON.parse(raw);
+          return Array.isArray(arr) ? new Set(arr) : new Set();
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function saveKeepSet(keptNames) {
+        try {
+          localStorage.setItem(KEEP_STORAGE_KEY, JSON.stringify(Array.from(keptNames)));
+        } catch (e) {
+          // Ignore storage quota / sandbox restrictions
+        }
+      }
+
+      function isLikelyClientMod(filename) {
+        return CLIENT_MOD_REGEX.test(filename);
+      }
 
       function isSandboxOrLocalPreview() {
         return false;
@@ -1580,26 +1673,51 @@
         return { add: add, update: update, remove: remove, unchangedCount: unchangedCount };
       }
 
+      function initDefaultDeleteSelection(removeList) {
+        const savedKeep = loadSavedKeepSet();
+        const nextSet = new Set();
+        removeList.forEach(function (m) {
+          if (savedKeep.has(m.name) || isLikelyClientMod(m.name)) {
+            return; // 默认保留
+          }
+          nextSet.add(m.name);
+        });
+        deleteSelectedSet = nextSet;
+      }
+
+      function persistCurrentKeepChoices() {
+        const savedKeep = loadSavedKeepSet();
+        currentDiff.remove.forEach(function (m) {
+          if (deleteSelectedSet.has(m.name)) {
+            savedKeep.delete(m.name);
+          } else {
+            savedKeep.add(m.name);
+          }
+        });
+        saveKeepSet(savedKeep);
+      }
+
       function renderDiffPanel(dirName, diff) {
         currentDiff = diff;
         els.syncDirName.textContent = dirName;
-        const includeRemove = els.removeExtraChk.checked;
-        const removeCount = includeRemove ? diff.remove.length : 0;
+
+        const delCount = diff.remove.filter(function (m) { return deleteSelectedSet.has(m.name); }).length;
+        const keepCount = diff.remove.length - delCount;
 
         els.statAdd.textContent = '新增 ' + diff.add.length;
         els.statUpd.textContent = '更新 ' + diff.update.length;
-        els.statDel.textContent = '移除 ' + removeCount;
+        els.statDel.textContent = '待删除 ' + delCount;
+        els.statKeep.textContent = '保留 ' + keepCount;
+        els.statKeep.hidden = keepCount === 0;
         els.statOk.textContent = '已最新 ' + diff.unchangedCount;
 
-        els.syncDiffList.innerHTML = '';
-        const items = [];
-        diff.add.forEach(function (m) { items.push({ type: 'add', label: '+ 新增', name: m.name, size: m.size }); });
-        diff.update.forEach(function (m) { items.push({ type: 'upd', label: '↻ 更新', name: m.name, size: m.size }); });
-        if (includeRemove) {
-          diff.remove.forEach(function (m) { items.push({ type: 'del', label: '- 移除', name: m.name, size: m.size }); });
-        }
+        els.extraModsBar.hidden = diff.remove.length === 0;
 
-        if (items.length === 0) {
+        els.syncDiffList.innerHTML = '';
+        const actionCount = diff.add.length + diff.update.length + delCount;
+        const totalDisplayRows = diff.add.length + diff.update.length + diff.remove.length;
+
+        if (totalDisplayRows === 0) {
           els.syncDiffList.hidden = true;
           els.syncUptodate.hidden = false;
           els.startSyncBtn.disabled = true;
@@ -1607,40 +1725,93 @@
         } else {
           els.syncDiffList.hidden = false;
           els.syncUptodate.hidden = true;
-          els.startSyncBtn.disabled = false;
-          els.syncSummaryText.textContent = '共 ' + items.length + ' 项待处理变更，确认后将自动写入目录。';
+          els.startSyncBtn.disabled = actionCount === 0;
+          els.syncSummaryText.textContent = actionCount > 0
+            ? '共 ' + actionCount + ' 项待执行变更' + (keepCount > 0 ? '，已为你保留 ' + keepCount + ' 个本地模组。' : '，确认后将自动写入目录。')
+            : '所有本地额外模组均已设为保留，当前无需执行写入或删除。';
 
           const frag = document.createDocumentFragment();
-          items.forEach(function (item) {
-            const li = document.createElement('li');
-            li.className = 'diff-item';
 
-            const left = document.createElement('div');
-            left.className = 'diff-left';
-
-            const tag = document.createElement('span');
-            tag.className = 'diff-tag ' + item.type;
-            tag.textContent = item.label;
-
-            const fname = document.createElement('span');
-            fname.className = 'diff-file';
-            fname.textContent = item.name;
-
-            left.appendChild(tag);
-            left.appendChild(fname);
-
-            const note = document.createElement('span');
-            note.className = 'diff-note';
-            note.textContent = formatBytes(item.size) || (item.type === 'del' ? '本地多余文件' : '');
-
-            li.appendChild(left);
-            li.appendChild(note);
-            frag.appendChild(li);
+          diff.add.forEach(function (m) {
+            frag.appendChild(buildDiffRow('add', '+ 新增', m.name, formatBytes(m.size), false, false));
           });
+          diff.update.forEach(function (m) {
+            frag.appendChild(buildDiffRow('upd', '↻ 更新', m.name, formatBytes(m.size), false, false));
+          });
+          diff.remove.forEach(function (m) {
+            const isChecked = deleteSelectedSet.has(m.name);
+            const tagType = isChecked ? 'del' : 'keep';
+            const tagText = isChecked ? '- 待删除' : '✓ 保留';
+            frag.appendChild(buildDiffRow(tagType, tagText, m.name, formatBytes(m.size), true, isChecked));
+          });
+
           els.syncDiffList.appendChild(frag);
         }
 
         els.syncPanel.hidden = false;
+      }
+
+      function buildDiffRow(tagType, tagText, filename, sizeLabel, selectable, isChecked) {
+        const li = document.createElement('li');
+        li.className = 'diff-item' + (selectable && !isChecked ? ' is-kept' : '');
+
+        const left = document.createElement('div');
+        left.className = 'diff-left';
+
+        const tag = document.createElement('span');
+        tag.className = 'diff-tag ' + tagType;
+        tag.textContent = tagText;
+
+        const fname = document.createElement('span');
+        fname.className = 'diff-file';
+        fname.textContent = filename;
+
+        if (selectable) {
+          const label = document.createElement('label');
+          label.className = 'diff-check-label';
+          label.title = '勾选表示同步时删除此文件，取消勾选则保留不删';
+
+          const chk = document.createElement('input');
+          chk.type = 'checkbox';
+          chk.checked = isChecked;
+          chk.disabled = isSyncing;
+          chk.addEventListener('change', function () {
+            if (chk.checked) {
+              deleteSelectedSet.add(filename);
+            } else {
+              deleteSelectedSet.delete(filename);
+            }
+            persistCurrentKeepChoices();
+            renderDiffPanel(els.syncDirName.textContent, currentDiff);
+          });
+
+          label.appendChild(chk);
+          label.appendChild(tag);
+          label.appendChild(fname);
+          left.appendChild(label);
+        } else {
+          left.appendChild(tag);
+          left.appendChild(fname);
+        }
+
+        const right = document.createElement('div');
+        right.className = 'diff-right';
+
+        if (selectable && isLikelyClientMod(filename)) {
+          const hintPill = document.createElement('span');
+          hintPill.className = 'diff-hint-pill';
+          hintPill.textContent = '光影 / 客户端辅助';
+          right.appendChild(hintPill);
+        }
+
+        const note = document.createElement('span');
+        note.className = 'diff-note';
+        note.textContent = sizeLabel || '';
+        right.appendChild(note);
+
+        li.appendChild(left);
+        li.appendChild(right);
+        return li;
       }
 
       function setProgress(done, total, label) {
@@ -1653,9 +1824,8 @@
 
       async function runSync() {
         if (isSyncing) return;
-        const includeRemove = els.removeExtraChk.checked;
         const toDownload = currentDiff.add.concat(currentDiff.update);
-        const toRemove = includeRemove ? currentDiff.remove : [];
+        const toRemove = currentDiff.remove.filter(function (m) { return deleteSelectedSet.has(m.name); });
         const totalSteps = toDownload.length + toRemove.length;
         if (totalSteps === 0) return;
 
@@ -1663,26 +1833,29 @@
         els.startSyncBtn.disabled = true;
         els.rescanBtn.disabled = true;
         els.pickDirBtn.disabled = true;
-        els.removeExtraChk.disabled = true;
+        els.keepClientBtn.disabled = true;
+        els.selectAllDelBtn.disabled = true;
+        els.keepAllBtn.disabled = true;
 
         let completed = 0;
         try {
           if (isPreviewMode) {
             for (const mod of toDownload) {
               setProgress(completed, totalSteps, '模拟下载并写入: ' + mod.name);
-              await new Promise(function (r) { setTimeout(r, 260); });
+              await new Promise(function (r) { setTimeout(r, 240); });
               completed++;
               setProgress(completed, totalSteps, '已写入: ' + mod.name);
             }
             for (const oldMod of toRemove) {
-              setProgress(completed, totalSteps, '模拟移除旧文件: ' + oldMod.name);
+              setProgress(completed, totalSteps, '模拟删除旧文件: ' + oldMod.name);
               await new Promise(function (r) { setTimeout(r, 180); });
               completed++;
-              setProgress(completed, totalSteps, '已移除: ' + oldMod.name);
+              setProgress(completed, totalSteps, '已删除: ' + oldMod.name);
             }
+            const keptList = currentDiff.remove.filter(function (m) { return !deleteSelectedSet.has(m.name); });
             setProgress(totalSteps, totalSteps, '模拟同步完成！');
-            renderDiffPanel('mods（预览模拟）', { add: [], update: [], remove: [], unchangedCount: allMods.length });
-            showToast('模拟增量同步完成，可进入游戏体验！');
+            renderDiffPanel('mods（预览模拟）', { add: [], update: [], remove: keptList, unchangedCount: allMods.length });
+            showToast('模拟增量同步完成！已保留自选的客户端模组');
           } else {
             for (const mod of toDownload) {
               setProgress(completed, totalSteps, '正在下载: ' + mod.name);
@@ -1704,6 +1877,7 @@
             }
             setProgress(totalSteps, totalSteps, '同步完成，正在复核目录…');
             const freshDiff = await scanLocalDirectory(selectedDirHandle);
+            initDefaultDeleteSelection(freshDiff.remove);
             renderDiffPanel(selectedDirHandle.name, freshDiff);
             showToast('全部模组同步完成！');
           }
@@ -1713,7 +1887,9 @@
           isSyncing = false;
           els.rescanBtn.disabled = false;
           els.pickDirBtn.disabled = false;
-          els.removeExtraChk.disabled = false;
+          els.keepClientBtn.disabled = false;
+          els.selectAllDelBtn.disabled = false;
+          els.keepAllBtn.disabled = false;
         }
       }
 
@@ -1732,8 +1908,11 @@
             }
             fakeLocal.set(m.name, { name: m.name, size: m.size });
           });
+          fakeLocal.set('iris-fabric-1.8.0+mc1.21.1.jar', { name: 'iris-fabric-1.8.0+mc1.21.1.jar', size: 1572864 });
+          fakeLocal.set('sodium-fabric-0.6.0+mc1.21.1.jar', { name: 'sodium-fabric-0.6.0+mc1.21.1.jar', size: 1126400 });
           fakeLocal.set('old-outdated-mod-1.0.0.jar', { name: 'old-outdated-mod-1.0.0.jar', size: 245760 });
           const simDiff = await computeDiff(fakeLocal, true);
+          initDefaultDeleteSelection(simDiff.remove);
           els.syncProgressWrap.hidden = true;
           renderDiffPanel('mods（预览模拟）', simDiff);
           els.syncPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -1753,6 +1932,7 @@
           els.syncProgressWrap.hidden = true;
           showToast('正在扫描 ' + dirHandle.name + ' 目录…');
           const diff = await scanLocalDirectory(dirHandle);
+          initDefaultDeleteSelection(diff.remove);
           renderDiffPanel(dirHandle.name, diff);
           els.syncPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         } catch (err) {
@@ -1805,11 +1985,31 @@
           handlePickDirectory();
         } else if (selectedDirHandle) {
           const diff = await scanLocalDirectory(selectedDirHandle);
+          initDefaultDeleteSelection(diff.remove);
           renderDiffPanel(selectedDirHandle.name, diff);
           showToast('已重新扫描本地目录');
         }
       });
-      els.removeExtraChk.addEventListener('change', function () {
+
+      els.keepClientBtn.addEventListener('click', function () {
+        const nextSet = new Set();
+        currentDiff.remove.forEach(function (m) {
+          if (!isLikelyClientMod(m.name)) nextSet.add(m.name);
+        });
+        deleteSelectedSet = nextSet;
+        persistCurrentKeepChoices();
+        renderDiffPanel(els.syncDirName.textContent, currentDiff);
+      });
+
+      els.selectAllDelBtn.addEventListener('click', function () {
+        deleteSelectedSet = new Set(currentDiff.remove.map(function (m) { return m.name; }));
+        persistCurrentKeepChoices();
+        renderDiffPanel(els.syncDirName.textContent, currentDiff);
+      });
+
+      els.keepAllBtn.addEventListener('click', function () {
+        deleteSelectedSet = new Set();
+        persistCurrentKeepChoices();
         renderDiffPanel(els.syncDirName.textContent, currentDiff);
       });
 
